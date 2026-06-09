@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "path": "Employee-backend", "name": "Employee-backend" }
+    { "path": "Employee-frontend", "name": "Employee-frontend" }
+	
+  ],
+  "settings": {
+    "editor.formatOnSave": true
+  }
+}

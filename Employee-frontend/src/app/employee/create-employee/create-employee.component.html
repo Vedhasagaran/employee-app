@@ -1,0 +1,63 @@
+<h2 mat-dialog-title>{{ isEditMode ? "Edit Employee" : "Add Employee" }}</h2>
+
+<mat-dialog-content>
+  <form
+    [formGroup]="form"
+    id="employeeForm"
+    (ngSubmit)="onSubmit()"
+    class="flex flex-col gap-4 pt-2"
+  >
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" placeholder="Enter name" />
+      @if (form.get("name")?.invalid && form.get("name")?.touched) {
+        <mat-error>Name is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        formControlName="email"
+        type="email"
+        placeholder="Enter email"
+      />
+      @if (form.get("email")?.invalid && form.get("email")?.touched) {
+        <mat-error>Valid email is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Department</mat-label>
+      <input
+        matInput
+        formControlName="department"
+        placeholder="Enter department"
+      />
+      @if (form.get("department")?.invalid && form.get("department")?.touched) {
+        <mat-error>Department is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Salary</mat-label>
+      <input
+        matInput
+        formControlName="salary"
+        type="number"
+        placeholder="Enter salary"
+      />
+      @if (form.get("salary")?.invalid && form.get("salary")?.touched) {
+        <mat-error>Valid salary is required.</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onClose()">Cancel</button>
+  <button mat-flat-button color="primary" form="employeeForm" type="submit">
+    {{ isEditMode ? "Update" : "Save" }}
+  </button>
+</mat-dialog-actions>
